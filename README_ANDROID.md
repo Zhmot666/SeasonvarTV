@@ -28,6 +28,15 @@
 - AndroidX Leanback, Fragment, AppCompat
 - OkHttp, Jsoup, Coil, Kotlin Coroutines
 
+## Публикация на GitHub
+
+После создания репозитория на GitHub выполните в корне проекта:
+
+```bash
+git remote add origin https://github.com/ВАШ_ЛОГИН/SeasonvarTV.git
+git push -u origin main
+```
+
 ## Структура (план)
 
 См. план в `.cursor/plans/` или приложенный план: слой данных (API/парсер, репозиторий, куки), UI (Browse, Details, Login, Player), парсинг по образцу Example/parser.py.
