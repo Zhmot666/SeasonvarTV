@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Seasonvar</string>
+    <string name="player">Плеер</string>
+    <string name="browse_title">Каталог</string>
+    <string name="main_page">Главная</string>
+    <string name="resume">На чём остановились</string>
+    <string name="no_new">Нет новых серий</string>
+    <string name="want_watch">Хочу посмотреть</string>
+    <string name="watched">Посмотрел</string>
+    <string name="refresh">Обновить</string>
+    <string name="login">Вход</string>
+    <string name="logout">Выход</string>
+    <string name="watch">Смотреть</string>
+    <string name="loading">Загрузка…</string>
+    <string name="error_network">Ошибка сети</string>
+    <string name="login_hint">Логин</string>
+    <string name="password_hint">Пароль</string>
+    <string name="login_btn">Войти</string>
+    <string name="cancel">Отмена</string>
+</resources>
