@@ -18,4 +18,5 @@
     <string name="password_hint">Пароль</string>
     <string name="login_btn">Войти</string>
     <string name="cancel">Отмена</string>
+    <string name="hint_login_for_latest">Для отображения последних обновлений за сегодня войдите в аккаунт.</string>
 </resources>

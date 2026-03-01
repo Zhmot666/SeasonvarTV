@@ -12,9 +12,19 @@ class SeasonvarApi(
     private val client: OkHttpClient
 ) {
     fun fetchMainPage(): String {
+        // Максимально «браузерный» запрос: CDN/сервер может отдавать свежий HTML (01.03)
+        // только при таких заголовках. Без логина сайт может всё равно отдавать кэш — тогда
+        // свежие даты видны только после входа.
         val request = Request.Builder()
             .url(BASE_URL)
             .header("User-Agent", USER_AGENT)
+            .header("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8")
+            .header("Accept-Language", "ru-RU,ru;q=0.9,en;q=0.8")
+            .header("Sec-Fetch-Dest", "document")
+            .header("Sec-Fetch-Mode", "navigate")
+            .header("Sec-Fetch-Site", "none")
+            .header("Sec-Fetch-User", "?1")
+            .header("Upgrade-Insecure-Requests", "1")
             .build()
         val response = client.newCall(request).execute()
         try {

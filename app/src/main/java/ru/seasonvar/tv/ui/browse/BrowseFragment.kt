@@ -41,8 +41,10 @@ class BrowseFragment : Fragment() {
         list.adapter = browseAdapter
         view.findViewById<View>(R.id.btn_refresh).setOnClickListener { viewModel.refresh() }
         val loginBtn = view.findViewById<android.widget.Button>(R.id.btn_login)
+        val hintLoginLatest = view.findViewById<TextView>(R.id.hint_login_latest)
         viewModel.loggedIn.observe(viewLifecycleOwner) { logged ->
             loginBtn.text = if (logged) getString(R.string.logout) else getString(R.string.login)
+            hintLoginLatest.visibility = if (logged) View.GONE else View.VISIBLE
         }
         loginBtn.setOnClickListener {
             if (viewModel.loggedIn.value == true) viewModel.logout() else (activity as? MainActivity)?.showLogin()
