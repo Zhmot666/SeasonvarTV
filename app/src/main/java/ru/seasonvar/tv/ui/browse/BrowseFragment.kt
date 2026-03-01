@@ -73,4 +73,13 @@ class BrowseFragment : Fragment() {
         ) { _, _ -> viewModel.refresh() }
         viewModel.refresh()
     }
+
+    override fun onResume() {
+        super.onResume()
+        val main = activity as? MainActivity ?: return
+        if (main.pendingRefreshAfterLogin) {
+            main.pendingRefreshAfterLogin = false
+            viewModel.refresh()
+        }
+    }
 }

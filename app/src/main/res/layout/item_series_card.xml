@@ -22,6 +22,8 @@
         android:layout_height="wrap_content"
         android:ellipsize="end"
         android:maxLines="2"
+        android:lineSpacingExtra="0dp"
+        android:lineSpacingMultiplier="1.0"
         android:paddingTop="4dp"
         android:textColor="@android:color/white"
         android:textSize="14sp" />
@@ -32,6 +34,8 @@
         android:layout_height="wrap_content"
         android:ellipsize="end"
         android:maxLines="1"
+        android:lineSpacingExtra="0dp"
+        android:lineSpacingMultiplier="1.0"
         android:textColor="@android:color/darker_gray"
         android:textSize="12sp" />
 </LinearLayout>

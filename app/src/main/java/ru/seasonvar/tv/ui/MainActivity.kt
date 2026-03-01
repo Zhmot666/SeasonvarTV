@@ -11,6 +11,10 @@ import ru.seasonvar.tv.ui.login.LoginFragment
 
 class MainActivity : FragmentActivity() {
 
+    /** Нужно обновить каталог после успешного входа (интерфейс не обновлялся из-за потери setFragmentResult при replace). */
+    var pendingRefreshAfterLogin: Boolean = false
+        internal set
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)

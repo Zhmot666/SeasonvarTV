@@ -15,9 +15,9 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.seasonvar.tv.R
+import ru.seasonvar.tv.SeasonvarApp
 import ru.seasonvar.tv.data.repository.SeasonvarRepository
 import ru.seasonvar.tv.ui.MainActivity
-import java.io.File
 
 class DetailsFragment : Fragment() {
 
@@ -47,7 +47,7 @@ class DetailsFragment : Fragment() {
             playerUrl?.let { (activity as? MainActivity)?.openPlayer(it) }
         }
         view.findViewById<Button>(R.id.watch_btn).isFocusable = true
-        val repo = SeasonvarRepository.create(File(requireContext().applicationContext.filesDir, "seasonvar"))
+        val repo = (requireContext().applicationContext as SeasonvarApp).seasonvarRepository
         scope.launch {
             val info = withContext(Dispatchers.IO) { repo.loadSeriesInfo(seriesUrl).getOrNull() }
             if (info != null) {

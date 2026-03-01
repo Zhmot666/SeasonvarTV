@@ -14,8 +14,8 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.seasonvar.tv.R
+import ru.seasonvar.tv.SeasonvarApp
 import ru.seasonvar.tv.data.repository.SeasonvarRepository
-import java.io.File
 
 class LoginFragment : Fragment() {
 
@@ -36,7 +36,7 @@ class LoginFragment : Fragment() {
         val loginBtn = view.findViewById<Button>(R.id.login_btn)
         val cancelBtn = view.findViewById<Button>(R.id.cancel_btn)
         val errorText = view.findViewById<TextView>(R.id.login_error)
-        val repo = SeasonvarRepository.create(File(requireContext().applicationContext.filesDir, "seasonvar"))
+        val repo = (requireContext().applicationContext as SeasonvarApp).seasonvarRepository
         loginBtn.setOnClickListener {
             errorText.visibility = View.GONE
             val login = loginInput.text.toString()
@@ -52,6 +52,7 @@ class LoginFragment : Fragment() {
                 loginBtn.isEnabled = true
                 result.fold(
                     onSuccess = {
+                        (requireActivity() as? ru.seasonvar.tv.ui.MainActivity)?.pendingRefreshAfterLogin = true
                         parentFragmentManager.setFragmentResult(KEY_LOGIN_SUCCESS, Bundle())
                         requireActivity().supportFragmentManager.popBackStack()
                     },

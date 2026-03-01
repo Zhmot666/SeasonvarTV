@@ -11,7 +11,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.seasonvar.tv.data.model.NewsBlock
 import ru.seasonvar.tv.data.repository.SeasonvarRepository
-import java.io.File
 
 class BrowseViewModel(
     private val repository: SeasonvarRepository
@@ -70,7 +69,7 @@ class BrowseViewModel(
 class BrowseViewModelFactory(private val context: Context) : androidx.lifecycle.ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        val repo = SeasonvarRepository.create(File(context.applicationContext.filesDir, "seasonvar"))
+        val repo = (context.applicationContext as ru.seasonvar.tv.SeasonvarApp).seasonvarRepository
         return BrowseViewModel(repo) as T
     }
 }
