@@ -3,17 +3,23 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingTop="16dp"
-    android:paddingBottom="8dp">
+    android:paddingTop="20dp"
+    android:paddingBottom="12dp">
 
     <TextView
         android:id="@+id/block_title"
+        style="@style/SeasonvarSectionTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingStart="24dp"
         android:paddingEnd="24dp"
-        android:textSize="18sp"
-        android:textStyle="bold" />
+        android:paddingBottom="6dp" />
+
+    <View
+        android:layout_width="48dp"
+        android:layout_height="3dp"
+        android:layout_marginStart="24dp"
+        android:background="@color/tab_accent" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/block_row"
@@ -22,5 +28,5 @@
         android:clipToPadding="false"
         android:paddingStart="24dp"
         android:paddingEnd="24dp"
-        android:paddingTop="8dp" />
+        android:paddingTop="12dp" />
 </LinearLayout>

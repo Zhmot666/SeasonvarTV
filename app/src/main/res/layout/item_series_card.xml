@@ -7,14 +7,21 @@
     android:focusableInTouchMode="true"
     android:gravity="center_horizontal"
     android:orientation="vertical"
-    android:padding="8dp">
+    android:padding="10dp">
 
-    <ImageView
-        android:id="@+id/card_poster"
+    <FrameLayout
         android:layout_width="140dp"
         android:layout_height="200dp"
-        android:contentDescription="@null"
-        android:scaleType="centerCrop" />
+        android:background="@drawable/bg_poster_rounded"
+        android:clipToOutline="true">
+
+        <ImageView
+            android:id="@+id/card_poster"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop" />
+    </FrameLayout>
 
     <TextView
         android:id="@+id/card_title"
@@ -24,9 +31,10 @@
         android:maxLines="2"
         android:lineSpacingExtra="0dp"
         android:lineSpacingMultiplier="1.0"
-        android:paddingTop="4dp"
-        android:textColor="@android:color/white"
-        android:textSize="14sp" />
+        android:paddingTop="8dp"
+        android:textColor="@color/text_primary"
+        android:textSize="14sp"
+        android:textStyle="bold" />
 
     <TextView
         android:id="@+id/card_episode"
@@ -36,6 +44,13 @@
         android:maxLines="1"
         android:lineSpacingExtra="0dp"
         android:lineSpacingMultiplier="1.0"
-        android:textColor="@android:color/darker_gray"
+        android:textColor="@color/text_secondary"
         android:textSize="12sp" />
+
+    <!-- Индикатор прогресса просмотра (декоративный) -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:layout_marginTop="6dp"
+        android:background="@color/surface_elevated" />
 </LinearLayout>

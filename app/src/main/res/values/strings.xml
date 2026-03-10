@@ -19,4 +19,11 @@
     <string name="login_btn">Войти</string>
     <string name="cancel">Отмена</string>
     <string name="hint_login_for_latest">Для отображения последних обновлений за сегодня войдите в аккаунт.</string>
+    <string name="series_title">Сериалы</string>
+    <string name="catalog_tab">Каталог</string>
+    <string name="hint_ok">ОК — открыть сериал</string>
+    <string name="hint_back">Назад — возврат</string>
+    <string name="filter_genre">жанр</string>
+    <string name="filter_status">статус (идёт, завершён)</string>
+    <string name="filter_year">год</string>
 </resources>
