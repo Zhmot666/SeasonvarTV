@@ -64,6 +64,22 @@ class SeasonvarApi(
         }
     }
 
+    /** Плейлист bepl.txt и любые абсолютные URL с тем же клиентом (куки). */
+    fun fetchAbsoluteUrl(url: String): String {
+        val request = Request.Builder()
+            .url(url)
+            .header("User-Agent", USER_AGENT)
+            .header("Referer", BASE_URL)
+            .build()
+        val response = client.newCall(request).execute()
+        try {
+            if (!response.isSuccessful) throw Exception("HTTP ${response.code}")
+            return response.body?.string() ?: throw Exception("Empty response")
+        } finally {
+            response.close()
+        }
+    }
+
     fun login(loginStr: String, password: String): Result<Unit> {
         if (loginStr.isBlank() || password.isBlank()) {
             return Result.failure(Exception("Введите логин и пароль"))

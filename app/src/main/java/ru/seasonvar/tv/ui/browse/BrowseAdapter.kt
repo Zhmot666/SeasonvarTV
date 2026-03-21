@@ -49,9 +49,14 @@ class BrowseAdapter(
 }
 
 class SeriesCardAdapter(
-    private val items: List<SeriesItem>,
+    private var items: List<SeriesItem>,
     private val onItemClick: (SeriesItem) -> Unit
 ) : RecyclerView.Adapter<SeriesCardAdapter.CardViewHolder>() {
+
+    fun replaceItems(newItems: List<SeriesItem>) {
+        items = newItems
+        notifyDataSetChanged()
+    }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CardViewHolder {
         val v = LayoutInflater.from(parent.context).inflate(R.layout.item_series_card, parent, false)

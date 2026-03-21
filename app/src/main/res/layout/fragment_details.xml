@@ -1,67 +1,144 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background"
-    android:fillViewport="true">
+    android:baselineAligned="false"
+    android:orientation="horizontal"
+    android:padding="24dp">
+
+    <FrameLayout
+        android:layout_width="200dp"
+        android:layout_height="280dp"
+        android:background="@drawable/bg_poster_rounded"
+        android:clipToOutline="true">
+
+        <ImageView
+            android:id="@+id/details_poster"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop" />
+    </FrameLayout>
 
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:padding="28dp">
-
-        <FrameLayout
-            android:layout_width="200dp"
-            android:layout_height="280dp"
-            android:background="@drawable/bg_poster_rounded"
-            android:clipToOutline="true">
-
-            <ImageView
-                android:id="@+id/details_poster"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:contentDescription="@null"
-                android:scaleType="centerCrop" />
-        </FrameLayout>
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingStart="24dp">
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:paddingStart="28dp">
+            android:gravity="top"
+            android:orientation="horizontal">
 
             <TextView
                 android:id="@+id/details_title"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:lineSpacingMultiplier="1.15"
                 android:textColor="@color/text_primary"
-                android:textSize="26sp"
-                android:textStyle="bold"
-                android:lineSpacingMultiplier="1.15" />
-            <TextView
-                android:id="@+id/details_meta"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingTop="12dp"
-                android:textColor="@color/text_secondary"
-                android:textSize="15sp" />
-            <TextView
-                android:id="@+id/details_description"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingTop="16dp"
-                android:textColor="@color/text_secondary"
-                android:textSize="14sp"
-                android:lineSpacingMultiplier="1.2" />
-            <Button
-                android:id="@+id/watch_btn"
-                style="@style/SeasonvarButtonPrimary"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/btn_favorite"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="12dp"
+                android:background="@drawable/bg_header_button"
+                android:contentDescription="@string/add_favorite"
+                android:focusable="true"
+                android:padding="10dp"
+                android:src="@drawable/ic_nav_favorite" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/details_meta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:lineSpacingExtra="0dp"
+            android:lineSpacingMultiplier="1.0"
+            android:paddingTop="8dp"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/details_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:lineSpacingExtra="0dp"
+            android:lineSpacingMultiplier="1.15"
+            android:maxLines="5"
+            android:paddingTop="10dp"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/episodes_section_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="16dp"
+            android:paddingBottom="8dp"
+            android:text="@string/episodes_section"
+            android:textColor="@color/text_primary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <HorizontalScrollView
+            android:id="@+id/translations_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/translations_row"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:text="@string/watch" />
-        </LinearLayout>
+                android:orientation="horizontal"
+                android:paddingBottom="8dp" />
+        </HorizontalScrollView>
+
+        <ProgressBar
+            android:id="@+id/episodes_progress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:indeterminateTint="@color/tab_accent"
+            android:visibility="visible" />
+
+        <TextView
+            android:id="@+id/episodes_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="8dp"
+            android:text="@string/episodes_loading_or_empty"
+            android:textColor="@color/text_hint"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/episodes_list"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingTop="4dp"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/watch_btn"
+            style="@style/SeasonvarButtonPrimary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:focusable="true"
+            android:text="@string/watch"
+            android:visibility="gone" />
     </LinearLayout>
-</ScrollView>
+</LinearLayout>

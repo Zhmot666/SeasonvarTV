@@ -19,6 +19,13 @@ class BrowseFragment : Fragment() {
     private val viewModel: BrowseViewModel by viewModels { BrowseViewModelFactory(requireContext()) }
     private var browseAdapter: BrowseAdapter? = null
 
+    private var sectionMode: String = MODE_HOME
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        sectionMode = arguments?.getString(ARG_MODE) ?: MODE_HOME
+    }
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -29,6 +36,7 @@ class BrowseFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        applyHeader(view)
         val progress = view.findViewById<ProgressBar>(R.id.progress)
         val status = view.findViewById<TextView>(R.id.status_text)
         val list = view.findViewById<RecyclerView>(R.id.browse_list)
@@ -39,12 +47,14 @@ class BrowseFragment : Fragment() {
             )
         }
         list.adapter = browseAdapter
-        view.findViewById<View>(R.id.btn_refresh).setOnClickListener { viewModel.refresh() }
+        view.findViewById<View>(R.id.btn_refresh).setOnClickListener {
+            viewModel.refresh(sectionMode)
+        }
         val loginBtn = view.findViewById<android.widget.ImageButton>(R.id.btn_login)
         val hintLoginLatest = view.findViewById<TextView>(R.id.hint_login_latest)
         viewModel.loggedIn.observe(viewLifecycleOwner) { logged ->
             loginBtn.contentDescription = if (logged) getString(R.string.logout) else getString(R.string.login)
-            hintLoginLatest.visibility = if (logged) View.GONE else View.VISIBLE
+            updateLoginHintVisibility(hintLoginLatest, logged)
         }
         loginBtn.setOnClickListener {
             if (viewModel.loggedIn.value == true) viewModel.logout() else (activity as? MainActivity)?.showLogin()
@@ -56,7 +66,15 @@ class BrowseFragment : Fragment() {
             if (blocks.isEmpty()) {
                 status.visibility = View.VISIBLE
                 list.visibility = View.GONE
-                if (viewModel.errorMessage.value == null) status.text = getString(R.string.error_network)
+                if (viewModel.errorMessage.value == null) {
+                    status.text = when {
+                        sectionMode == MODE_CATALOG && viewModel.loggedIn.value != true ->
+                            getString(R.string.catalog_login_required)
+                        sectionMode == MODE_CATALOG ->
+                            getString(R.string.catalog_empty_lists)
+                        else -> getString(R.string.error_network)
+                    }
+                }
             } else {
                 status.visibility = View.GONE
                 list.visibility = View.VISIBLE
@@ -72,8 +90,8 @@ class BrowseFragment : Fragment() {
         parentFragmentManager.setFragmentResultListener(
             LoginFragment.KEY_LOGIN_SUCCESS,
             viewLifecycleOwner
-        ) { _, _ -> viewModel.refresh() }
-        viewModel.refresh()
+        ) { _, _ -> viewModel.refresh(sectionMode) }
+        viewModel.refresh(sectionMode)
     }
 
     override fun onResume() {
@@ -81,7 +99,63 @@ class BrowseFragment : Fragment() {
         val main = activity as? MainActivity ?: return
         if (main.pendingRefreshAfterLogin) {
             main.pendingRefreshAfterLogin = false
-            viewModel.refresh()
+            viewModel.refresh(sectionMode)
+        }
+        main.highlightSidebar(
+            if (sectionMode == MODE_CATALOG) MainActivity.SidebarTab.CATALOG
+            else MainActivity.SidebarTab.HOME
+        )
+    }
+
+    fun setSectionMode(mode: String) {
+        sectionMode = mode
+        view?.let { v ->
+            applyHeader(v)
+            v.findViewById<TextView>(R.id.hint_login_latest)?.let { hint ->
+                updateLoginHintVisibility(hint, viewModel.loggedIn.value == true)
+            }
+            if (isAdded) viewModel.refresh(mode)
+        }
+    }
+
+    fun currentSectionMode(): String = sectionMode
+
+    private fun applyHeader(view: View) {
+        val title = view.findViewById<TextView>(R.id.browse_page_title)
+        val subtitle = view.findViewById<TextView>(R.id.browse_subtitle)
+        val caption = view.findViewById<TextView>(R.id.browse_section_caption)
+        when (sectionMode) {
+            MODE_CATALOG -> {
+                title.text = getString(R.string.nav_catalog)
+                subtitle.visibility = View.GONE
+                caption.text = getString(R.string.browse_section_catalog)
+            }
+            else -> {
+                title.text = getString(R.string.nav_home)
+                subtitle.visibility = View.VISIBLE
+                subtitle.text = getString(R.string.browse_subtitle_home_feed)
+                caption.text = getString(R.string.browse_section_home)
+            }
+        }
+    }
+
+    private fun updateLoginHintVisibility(hint: TextView, logged: Boolean) {
+        hint.visibility = when {
+            logged -> View.GONE
+            sectionMode == MODE_CATALOG -> View.GONE
+            else -> View.VISIBLE
+        }
+    }
+
+    companion object {
+        const val ARG_MODE = "browse_mode"
+        const val MODE_HOME = "home"
+        const val MODE_CATALOG = "catalog"
+
+        fun newInstance(mode: String): BrowseFragment {
+            return BrowseFragment().apply {
+                arguments = Bundle().apply { putString(ARG_MODE, mode) }
+            }
         }
     }
 }

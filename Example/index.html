@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<!--
+   ______                            __
+  / ____/___  ____ ___  ____  __  __/ /____  _____
+ / /   / __ \/ __ `__ \/ __ \/ / / / __/ _ \/ ___/
+/ /___/ /_/ / / / / / / /_/ / /_/ / /_/  __/ /
+\____/\____/_/ /_/ /_/ .___/\__,_/\__/\___/_/
+                    /_/
+        Created with Perplexity Computer
+        https://www.perplexity.ai/computer
+-->
+<!-- Perplexity Computer Attribution — SEO Meta Tags -->
+<meta name="generator" content="Perplexity Computer">
+<meta name="author" content="Perplexity Computer">
+<meta property="og:see_also" content="https://www.perplexity.ai/computer">
+<link rel="author" href="https://www.perplexity.ai/computer">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SerialStream — Каталог сериалов для Android TV</title>
+
+<!-- Fonts -->
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TV Frame Wrapper -->
+<div class="tv-frame-container">
+  <div class="tv-bezel">
+    <div class="tv-screen">
+
+      <!-- App Shell -->
+      <div class="app" id="app">
+
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar" id="sidebar">
+          <div class="sidebar-logo">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-label="SerialStream logo">
+              <rect width="32" height="32" rx="8" fill="var(--color-primary)"/>
+              <path d="M8 10h16M8 16h10M8 22h13" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="24" cy="20" r="5" fill="white" opacity="0.15" stroke="white" stroke-width="1.5"/>
+              <polygon points="22.5,17.5 22.5,22.5 27,20" fill="white"/>
+            </svg>
+            <span class="logo-text">SerialStream</span>
+          </div>
+
+          <div class="nav-section">
+            <button class="nav-item active" data-page="home" tabindex="0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span>Главная</span>
+            </button>
+            <button class="nav-item" data-page="catalog" tabindex="0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              <span>Каталог</span>
+            </button>
+            <button class="nav-item" data-page="search" tabindex="0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              <span>Поиск</span>
+            </button>
+            <button class="nav-item" data-page="favorites" tabindex="0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              <span>Избранное</span>
+            </button>
+          </div>
+
+          <div class="nav-section nav-bottom">
+            <button class="nav-item" data-page="settings" tabindex="0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Настройки</span>
+            </button>
+          </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content" id="main-content">
+
+          <!-- PAGE: HOME -->
+          <div class="page active" id="page-home">
+
+            <!-- Top bar -->
+            <header class="topbar">
+              <div class="topbar-left">
+                <h1 class="page-title">Главная</h1>
+                <span class="subtitle">Добро пожаловать</span>
+              </div>
+              <div class="topbar-right">
+                <div class="search-mini">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                  <input type="text" placeholder="Быстрый поиск..." id="quick-search">
+                </div>
+                <div class="user-avatar">А</div>
+              </div>
+            </header>
+
+            <!-- Hero Banner -->
+            <section class="hero-banner" id="hero-banner">
+              <div class="hero-bg" id="hero-bg"></div>
+              <div class="hero-overlay"></div>
+              <div class="hero-content">
+                <div class="hero-badges">
+                  <span class="badge badge-new">НОВИНКА</span>
+                  <span class="badge badge-rating">★ 9.2</span>
+                </div>
+                <h2 class="hero-title" id="hero-title">Одни из нас</h2>
+                <p class="hero-meta" id="hero-meta">2023 · Драма, Постапокалипсис · HBO</p>
+                <p class="hero-desc" id="hero-desc">Двадцать лет после уничтожения современной цивилизации выживший Джоэл нанимается контрабандой переправить 14-летнюю Элли из карантинной зоны.</p>
+                <div class="hero-actions">
+                  <button class="btn-primary" onclick="showDetail('the-last-of-us')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    Смотреть
+                  </button>
+                  <button class="btn-secondary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    Подробнее
+                  </button>
+                </div>
+              </div>
+              <!-- Hero indicators -->
+              <div class="hero-dots">
+                <span class="hero-dot active" data-idx="0"></span>
+                <span class="hero-dot" data-idx="1"></span>
+                <span class="hero-dot" data-idx="2"></span>
+                <span class="hero-dot" data-idx="3"></span>
+              </div>
+            </section>
+
+            <!-- Continue Watching -->
+            <section class="content-section">
+              <div class="section-header">
+                <h3 class="section-title">Продолжить просмотр</h3>
+                <button class="see-all">Все →</button>
+              </div>
+              <div class="cards-row" id="continue-row"></div>
+            </section>
+
+            <!-- Trending -->
+            <section class="content-section">
+              <div class="section-header">
+                <h3 class="section-title">В тренде сейчас</h3>
+                <button class="see-all">Все →</button>
+              </div>
+              <div class="cards-row" id="trending-row"></div>
+            </section>
+
+            <!-- Top Rated -->
+            <section class="content-section">
+              <div class="section-header">
+                <h3 class="section-title">Лучший рейтинг</h3>
+                <button class="see-all">Все →</button>
+              </div>
+              <div class="cards-row" id="toprated-row"></div>
+            </section>
+
+            <!-- Updates Feed -->
+            <section class="content-section">
+              <div class="section-header">
+                <h3 class="section-title">Последние обновления</h3>
+                <span class="updates-source">Источник: Seasonvar.ru</span>
+              </div>
+              <div id="updates-feed"></div>
+            </section>
+
+          </div>
+
+          <!-- PAGE: CATALOG -->
+          <div class="page" id="page-catalog">
+            <header class="topbar">
+              <div class="topbar-left">
+                <h1 class="page-title">Каталог</h1>
+              </div>
+              <div class="topbar-right">
+                <div class="search-mini">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                  <input type="text" placeholder="Поиск в каталоге..." id="catalog-search">
+                </div>
+              </div>
+            </header>
+
+            <!-- Filters -->
+            <div class="filters-bar">
+              <button class="filter-chip active" data-filter="all">Все</button>
+              <button class="filter-chip" data-filter="drama">Драмы</button>
+              <button class="filter-chip" data-filter="thriller">Триллеры</button>
+              <button class="filter-chip" data-filter="comedy">Комедии</button>
+              <button class="filter-chip" data-filter="scifi">Фантастика</button>
+              <button class="filter-chip" data-filter="crime">Криминал</button>
+              <button class="filter-chip" data-filter="anime">Аниме</button>
+              <button class="filter-chip" data-filter="horror">Ужасы</button>
+              <button class="filter-chip" data-filter="historical">Исторические</button>
+            </div>
+
+            <!-- Sort -->
+            <div class="sort-bar">
+              <span class="sort-label">Сортировка:</span>
+              <select class="sort-select" id="sort-select">
+                <option value="rating">По рейтингу</option>
+                <option value="year">По году</option>
+                <option value="name">По названию</option>
+                <option value="new">Новинки</option>
+              </select>
+              <span class="results-count" id="results-count">24 сериала</span>
+            </div>
+
+            <!-- Grid -->
+            <div class="catalog-grid" id="catalog-grid"></div>
+          </div>
+
+          <!-- PAGE: SEARCH -->
+          <div class="page" id="page-search">
+            <header class="topbar">
+              <div class="topbar-left">
+                <h1 class="page-title">Поиск</h1>
+              </div>
+            </header>
+            <div class="search-full">
+              <div class="search-input-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="text" placeholder="Название сериала, актёр, жанр..." id="full-search" class="search-input-full">
+              </div>
+              <div class="search-suggestions" id="search-suggestions">
+                <h4 class="suggestions-title">Популярные запросы</h4>
+                <div class="suggestions-chips">
+                  <span class="suggestion-chip">Аниме</span>
+                  <span class="suggestion-chip">Чикаго</span>
+                  <span class="suggestion-chip">Неуязвимый</span>
+                  <span class="suggestion-chip">Монарх</span>
+                  <span class="suggestion-chip">LostFilm</span>
+                </div>
+              </div>
+              <div class="search-results" id="search-results"></div>
+            </div>
+          </div>
+
+          <!-- PAGE: FAVORITES -->
+          <div class="page" id="page-favorites">
+            <header class="topbar">
+              <div class="topbar-left">
+                <h1 class="page-title">Избранное</h1>
+              </div>
+            </header>
+            <div class="catalog-grid" id="favorites-grid"></div>
+            <div class="empty-state" id="favorites-empty" style="display:none;">
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-faint)" stroke-width="1.5"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              <p>Нет сохранённых сериалов</p>
+              <span>Добавьте сериалы в избранное, нажав на закладку</span>
+            </div>
+          </div>
+
+          <!-- PAGE: SETTINGS -->
+          <div class="page" id="page-settings">
+            <header class="topbar">
+              <div class="topbar-left">
+                <h1 class="page-title">Настройки</h1>
+              </div>
+            </header>
+            <div class="settings-list">
+              <div class="settings-group">
+                <h4 class="settings-group-title">Источники данных</h4>
+                <div class="settings-item">
+                  <div class="settings-item-info">
+                    <span class="settings-label">Seasonvar.ru</span>
+                    <span class="settings-desc">Основной источник · 31 929 сериалов</span>
+                  </div>
+                  <div class="toggle-wrap">
+                    <div class="toggle active" data-toggle="kinozal"></div>
+                  </div>
+                </div>
+                <div class="settings-item">
+                  <div class="settings-item-info">
+                    <span class="settings-label">Filmix.co</span>
+                    <span class="settings-desc">Дополнительный источник</span>
+                  </div>
+                  <div class="toggle-wrap">
+                    <div class="toggle active" data-toggle="filmix"></div>
+                  </div>
+                </div>
+                <div class="settings-item">
+                  <div class="settings-item-info">
+                    <span class="settings-label">RuTracker</span>
+                    <span class="settings-desc">Торрент-трекер</span>
+                  </div>
+                  <div class="toggle-wrap">
+                    <div class="toggle" data-toggle="rutracker"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="settings-group">
+                <h4 class="settings-group-title">Обновление данных</h4>
+                <div class="settings-item">
+                  <div class="settings-item-info">
+                    <span class="settings-label">Авто-обновление</span>
+                    <span class="settings-desc">Обновлять каталог каждые 6 часов</span>
+                  </div>
+                  <div class="toggle-wrap">
+                    <div class="toggle active" data-toggle="autoupdate"></div>
+                  </div>
+                </div>
+                <div class="settings-item settings-item-action">
+                  <div class="settings-item-info">
+                    <span class="settings-label">Последнее обновление</span>
+                    <span class="settings-desc">Сегодня, 14:32</span>
+                  </div>
+                  <button class="btn-refresh">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                    Обновить
+                  </button>
+                </div>
+              </div>
+
+              <div class="settings-group">
+                <h4 class="settings-group-title">Качество видео</h4>
+                <div class="quality-options">
+                  <button class="quality-btn" data-q="4K">4K</button>
+                  <button class="quality-btn active" data-q="1080p">1080p</button>
+                  <button class="quality-btn" data-q="720p">720p</button>
+                  <button class="quality-btn" data-q="480p">480p</button>
+                </div>
+              </div>
+
+              <div class="settings-group">
+                <h4 class="settings-group-title">Интерфейс</h4>
+                <div class="settings-item">
+                  <div class="settings-item-info">
+                    <span class="settings-label">Тёмная тема</span>
+                    <span class="settings-desc">Рекомендуется для Android TV</span>
+                  </div>
+                  <div class="toggle-wrap">
+                    <div class="toggle active" data-toggle="darkmode"></div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- DETAIL VIEW (overlay) -->
+          <div class="detail-overlay" id="detail-overlay">
+            <div class="detail-panel" id="detail-panel">
+              <button class="detail-close" onclick="closeDetail()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+              <div class="detail-hero" id="detail-hero"></div>
+              <div class="detail-body">
+                <div class="detail-header">
+                  <div>
+                    <h2 class="detail-title" id="detail-title"></h2>
+                    <p class="detail-meta" id="detail-meta"></p>
+                  </div>
+                  <button class="btn-bookmark" id="detail-bookmark">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                  </button>
+                </div>
+                <div class="detail-stats">
+                  <div class="stat-item"><span class="stat-val" id="detail-rating"></span><span class="stat-lbl">Рейтинг</span></div>
+                  <div class="stat-item"><span class="stat-val" id="detail-seasons"></span><span class="stat-lbl">Сезонов</span></div>
+                  <div class="stat-item"><span class="stat-val" id="detail-year"></span><span class="stat-lbl">Год</span></div>
+                  <div class="stat-item"><span class="stat-val" id="detail-episodes"></span><span class="stat-lbl">Серий</span></div>
+                </div>
+                <div class="detail-genres" id="detail-genres"></div>
+                <p class="detail-desc" id="detail-desc"></p>
+                <div class="voices-section">
+                  <h4 class="episodes-title">Озвучка</h4>
+                  <div class="voices-row" id="detail-voices"></div>
+                </div>
+                <h4 class="episodes-title">Сезоны и серии</h4>
+                <div class="seasons-tabs" id="seasons-tabs"></div>
+                <div class="episodes-list" id="episodes-list"></div>
+                <div class="detail-actions">
+                  <button class="btn-primary btn-large">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    Смотреть с 1 серии
+                  </button>
+                  <button class="btn-secondary btn-large">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                    Обновить данные
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </main>
+      </div><!-- end .app -->
+
+    </div><!-- end .tv-screen -->
+  </div><!-- end .tv-bezel -->
+</div><!-- end .tv-frame-container -->
+
+<!-- Status bar: source info -->
+<div class="status-bar">
+  <div class="status-indicator">
+    <span class="status-dot"></span>
+    <span>Источник: Seasonvar.ru</span>
+  </div>
+  <div class="status-right">
+    <span>Каталог: <strong>31 929</strong> сериалов</span>
+    <span class="status-divider">·</span>
+    <span>Обновлено: 20 марта 2026</span>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script data-pplx-inline-edit>
+(function(){
+  if(window===window.top)return;
+  function inlineAll(orig,clone){
+    if(orig.nodeType!==1)return;
+    try{
+      var cs=getComputedStyle(orig);
+      var t='';
+      for(var i=0;i<cs.length;i++){t+=cs[i]+':'+cs.getPropertyValue(cs[i])+';';}
+      clone.style.cssText=t;
+    }catch(e){}
+    var oc=orig.children,cc=clone.children;
+    for(var j=0;j<oc.length&&j<cc.length;j++){inlineAll(oc[j],cc[j]);}
+  }
+  function stripExternal(clone){
+    var imgs=clone.querySelectorAll('img');
+    for(var i=0;i<imgs.length;i++){
+      var s=imgs[i].getAttribute('src');
+      if(s&&!s.startsWith('data:'))imgs[i].removeAttribute('src');
+    }
+    var all=clone.querySelectorAll('*');
+    for(var i=0;i<all.length;i++){
+      var st=all[i].style.cssText;
+      if(st&&st.indexOf('url(')>=0){
+        all[i].style.cssText=st.replace(/url\(["']?(?!data:)[^)"']*["']?\)/gi,'none');
+      }
+    }
+  }
+  window.addEventListener('message',function(e){
+    if(!e.data||e.data.type!=='INLINE_EDIT_CAPTURE_REQUEST')return;
+    var scrollX=window.scrollX||window.pageXOffset||0;
+    var scrollY=window.scrollY||window.pageYOffset||0;
+    var w=window.innerWidth,h=window.innerHeight;
+    try{
+      var clone=document.documentElement.cloneNode(true);
+      var rm=clone.querySelectorAll('script,link[rel="stylesheet"],style');
+      for(var i=0;i<rm.length;i++){rm[i].remove();}
+      inlineAll(document.documentElement,clone);
+      stripExternal(clone);
+      var html=new XMLSerializer().serializeToString(clone);
+      var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'">'
+        +'<foreignObject width="100%" height="100%">'
+        +'<div xmlns="http://www.w3.org/1999/xhtml" style="width:'+w+'px;height:'+h+'px;overflow:hidden">'
+        +'<div style="transform:translate(-'+scrollX+'px,-'+scrollY+'px);transform-origin:top left">'
+        +html+'</div></div></foreignObject></svg>';
+      var svgUrl='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+      var img=new Image();
+      img.onload=function(){
+        var c=document.createElement('canvas');c.width=w;c.height=h;
+        c.getContext('2d').drawImage(img,0,0);
+        window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:c.toDataURL('image/png'),scrollX:scrollX,scrollY:scrollY},'*');
+      };
+      img.onerror=function(){
+        window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:null,scrollX:scrollX,scrollY:scrollY},'*');
+      };
+      img.src=svgUrl;
+    }catch(err){
+      window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:null,scrollX:scrollX,scrollY:scrollY},'*');
+    }
+  });
+})();
+</script></body>
+</html>

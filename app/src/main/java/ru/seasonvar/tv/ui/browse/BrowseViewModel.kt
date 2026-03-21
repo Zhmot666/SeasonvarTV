@@ -27,26 +27,48 @@ class BrowseViewModel(
     private val _loggedIn = MutableLiveData<Boolean>(false)
     val loggedIn: LiveData<Boolean> = _loggedIn
 
-    fun refresh() {
+    private var lastBrowseMode: String = MODE_HOME
+
+    /**
+     * [MODE_HOME] — только лента главной по дням.
+     * [MODE_CATALOG] — только списки с /resume (при входе в аккаунт).
+     */
+    fun refresh(mode: String = lastBrowseMode) {
+        lastBrowseMode = mode
         scope.launch {
             _blocks.value = emptyList()
             _errorMessage.value = null
-            
+
             val mainResult = withContext(Dispatchers.IO) { repository.loadMainCatalog() }
-            
+
             mainResult.fold(
                 onSuccess = { pair ->
                     val (logged, main) = pair
                     _loggedIn.value = logged
-                    
-                    var result = main
-                    if (logged) {
-                        val resumeResult = withContext(Dispatchers.IO) { repository.loadResumeBlocks() }
-                        val resume = resumeResult.getOrNull() ?: emptyList()
-                        result = resume + main
+
+                    when (mode) {
+                        MODE_CATALOG -> {
+                            if (!logged) {
+                                _blocks.value = emptyList()
+                            } else {
+                                val catalogResult = withContext(Dispatchers.IO) {
+                                    repository.loadResumeCatalogBlocks()
+                                }
+                                catalogResult.fold(
+                                    onSuccess = { _blocks.value = it },
+                                    onFailure = { e ->
+                                        val msg = e.message?.takeIf { it.isNotBlank() }
+                                            ?: e.javaClass.simpleName
+                                        _errorMessage.value = msg
+                                        _blocks.value = emptyList()
+                                    }
+                                )
+                            }
+                        }
+                        else -> {
+                            _blocks.value = main
+                        }
                     }
-                    
-                    _blocks.value = result
                 },
                 onFailure = { e ->
                     val msg = e.message?.takeIf { it.isNotBlank() } ?: e.javaClass.simpleName
@@ -61,8 +83,13 @@ class BrowseViewModel(
         scope.launch {
             withContext(Dispatchers.IO) { repository.logout() }
             _loggedIn.value = false
-            refresh()
+            refresh(lastBrowseMode)
         }
+    }
+
+    companion object {
+        const val MODE_HOME = "home"
+        const val MODE_CATALOG = "catalog"
     }
 }
 

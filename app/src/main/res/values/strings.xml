@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Seasonvar</string>
     <string name="player">Плеер</string>
+    <string name="player_load_failed">Не удалось загрузить страницу плеера</string>
     <string name="browse_title">Каталог</string>
     <string name="main_page">Главная</string>
     <string name="resume">На чём остановились</string>
@@ -26,4 +27,29 @@
     <string name="filter_genre">жанр</string>
     <string name="filter_status">статус (идёт, завершён)</string>
     <string name="filter_year">год</string>
+    <string name="nav_home">Главная</string>
+    <string name="nav_catalog">Каталог</string>
+    <string name="nav_search">Поиск</string>
+    <string name="nav_favorites">Избранное</string>
+    <string name="nav_settings">Настройки</string>
+    <string name="browse_subtitle_welcome">Добро пожаловать</string>
+    <string name="browse_subtitle_home_feed">Обновления по дням</string>
+    <string name="browse_section_home">Лента обновлений</string>
+    <string name="browse_section_catalog">Мои списки</string>
+    <string name="catalog_login_required">Войдите в аккаунт, чтобы видеть «Хочу посмотреть», «Посмотрел» и «Есть обновления».</string>
+    <string name="catalog_empty_lists">В этих списках пока нет сериалов.</string>
+    <string name="has_updates">Есть обновления</string>
+    <string name="search_hint">Название сериала…</string>
+    <string name="search_loading">Загрузка каталога…</string>
+    <string name="favorites_empty_title">Нет избранного</string>
+    <string name="favorites_empty_hint">На карточке сериала нажмите «В избранное»</string>
+    <string name="settings_about">Seasonvar для Android TV. Вход в аккаунт — в разделе Главная.</string>
+    <string name="settings_sources">Источник данных: seasonvar.ru</string>
+    <string name="add_favorite">В избранное</string>
+    <string name="remove_favorite">Убрать из избранного</string>
+    <string name="episodes_section">Серии</string>
+    <string name="episode_play_hint">▶</string>
+    <string name="episodes_loading_or_empty">Загрузка списка серий…</string>
+    <string name="episodes_unavailable">Не удалось получить список серий. Нажмите «Смотреть» для открытия плеера со страницы сайта.</string>
+    <string name="translation_label">Озвучка</string>
 </resources>

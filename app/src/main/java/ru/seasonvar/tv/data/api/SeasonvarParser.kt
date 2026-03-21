@@ -3,9 +3,14 @@ package ru.seasonvar.tv.data.api
 import android.util.Log
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
+import org.json.JSONArray
+import org.json.JSONException
 import ru.seasonvar.tv.data.model.NewsBlock
+import ru.seasonvar.tv.data.model.SeriesEpisode
 import ru.seasonvar.tv.data.model.SeriesInfo
 import ru.seasonvar.tv.data.model.SeriesItem
+import ru.seasonvar.tv.data.model.SeriesPlayerMeta
+import ru.seasonvar.tv.data.model.SeriesTranslation
 
 object SeasonvarParser {
 
@@ -64,6 +69,31 @@ object SeasonvarParser {
             }
             if (dateStr.isNotEmpty() || items.isNotEmpty()) {
                 blocks.add(NewsBlock(date = dateStr, items = items))
+            }
+        }
+        return blocks
+    }
+
+    /**
+     * Только разделы каталога с /resume: «Хочу посмотреть», «Посмотрел», «Есть обновления».
+     * Без «На чём остановились» и «Нет новых серий».
+     */
+    fun parseResumeCatalogBlocks(html: String): List<NewsBlock> {
+        val doc = Jsoup.parse(html)
+        if (!isLoggedInFromDoc(doc)) {
+            Log.w(TAG, "parseResumeCatalogBlocks: not logged in, empty list")
+            return emptyList()
+        }
+        val blocks = mutableListOf<NewsBlock>()
+        val tabs = listOf(
+            "marks-want" to "Хочу посмотреть",
+            "marks-watched" to "Посмотрел",
+            "marks-new" to "Есть обновления"
+        )
+        for ((tabId, title) in tabs) {
+            val items = parseResumeListFromTab(doc, tabId)
+            if (items.isNotEmpty()) {
+                blocks.add(resumeItemsToBlock(items, title))
             }
         }
         return blocks
@@ -194,6 +224,109 @@ object SeasonvarParser {
             href.startsWith("/") -> base.trimEnd('/') + href
             else -> base.trimEnd('/') + "/" + href
         }
+    }
+
+    /** Публичная сборка URL для плейлиста bepl.txt и т.п. */
+    fun resolveSeasonvarUrl(pathOrFull: String): String = resolveUrl(BASE_URL, pathOrFull)
+
+    /**
+     * Парсинг ul.pgs-trans и var pl / pl[n] со страницы сериала.
+     */
+    fun parseSeriesPlayerMeta(html: String): SeriesPlayerMeta? {
+        val map = parsePlaylistAssignments(html)
+        if (map.isEmpty()) return null
+        val doc = Jsoup.parse(html)
+        val translations = mutableListOf<SeriesTranslation>()
+        for (li in doc.select("ul.pgs-trans li[data-translate]")) {
+            val id = li.attr("data-translate").trim()
+            if (id.isEmpty()) continue
+            if (!map.containsKey(id)) continue
+            val label = li.text()
+                .replace("\u00a0", " ")
+                .lines()
+                .firstOrNull { it.isNotBlank() }
+                ?.trim()
+                ?: id
+            translations += SeriesTranslation(
+                id = id,
+                label = label,
+                isSelected = li.hasClass("act")
+            )
+        }
+        val defaultId = translations.firstOrNull { it.isSelected }?.id
+            ?: "0".takeIf { map.containsKey(it) }
+            ?: translations.firstOrNull()?.id
+            ?: map.keys.first()
+        val transList = if (translations.isNotEmpty()) {
+            translations
+        } else {
+            map.keys.map { SeriesTranslation(id = it, label = it, isSelected = it == defaultId) }
+        }
+        return SeriesPlayerMeta(
+            translations = transList,
+            playlistByTranslationId = map,
+            defaultTranslationId = defaultId
+        )
+    }
+
+    private fun parsePlaylistAssignments(html: String): Map<String, String> {
+        val map = linkedMapOf<String, String>()
+        val marker = "var pl = "
+        val idx = html.indexOf(marker)
+        if (idx >= 0) {
+            val braceStart = html.indexOf('{', idx)
+            if (braceStart >= 0) {
+                var depth = 0
+                var i = braceStart
+                while (i < html.length) {
+                    when (html[i]) {
+                        '{' -> depth++
+                        '}' -> {
+                            depth--
+                            if (depth == 0) {
+                                val inner = html.substring(braceStart + 1, i)
+                                Regex("""'(\d+)':\s*"([^"]+)"""").findAll(inner).forEach { m ->
+                                    map[m.groupValues[1]] = m.groupValues[2]
+                                }
+                                break
+                            }
+                        }
+                    }
+                    i++
+                }
+            }
+        }
+        Regex("""pl\[(\d+)\]\s*=\s*"([^"]+)"""").findAll(html).forEach { m ->
+            map[m.groupValues[1]] = m.groupValues[2]
+        }
+        return map
+    }
+
+    /**
+     * JSON массив из bepl.txt: title (html), id, vars, galabel.
+     */
+    fun parseBeplPlaylist(json: String): List<SeriesEpisode> {
+        val list = mutableListOf<SeriesEpisode>()
+        try {
+            val arr = JSONArray(json.trim())
+            for (i in 0 until arr.length()) {
+                val o = arr.optJSONObject(i) ?: continue
+                val idStr = o.optString("id", "").ifBlank { "${i + 1}" }
+                val num = idStr.toIntOrNull() ?: (i + 1)
+                val titleRaw = o.optString("title", "").ifBlank { "Серия $num" }
+                val title = Jsoup.parse(titleRaw).text().ifBlank { "Серия $num" }
+                var playerId = o.optString("vars", "").trim()
+                if (playerId.isBlank()) {
+                    val gl = o.optString("galabel", "")
+                    playerId = gl.substringAfterLast('_', "").trim()
+                }
+                if (playerId.isBlank()) continue
+                list += SeriesEpisode(number = num, title = title, playerContentId = playerId)
+            }
+        } catch (_: JSONException) {
+            Log.w(TAG, "parseBeplPlaylist: invalid JSON")
+        }
+        return list.sortedBy { it.number }
     }
 
     data class ResumeItem(val id: String, val title: String, val url: String, val playerUrl: String)
